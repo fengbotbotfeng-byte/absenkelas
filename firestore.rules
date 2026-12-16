@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function username() { return request.auth.token.username; }
+    function roleIs(role) { return signedIn() && request.auth.token.role == role; }
+    function staff() { return roleIs('admin') || roleIs('guru'); }
+    function admin() { return roleIs('admin'); }
+
+    match /users/{userId} {
+      allow get: if signedIn() && ((userId == username() && resource.data.uid == request.auth.uid) || admin());
+      allow list: if admin();
+      allow create, update, delete: if false; // hanya Admin SDK / server tepercaya
+    }
+    match /students/{nis} {
+      allow read: if staff();
+      allow create, update, delete: if admin();
+    }
+    match /teachers/{teacherId} {
+      allow read: if staff();
+      allow write: if admin();
+    }
+    match /attendance/{attendanceId} {
+      allow read: if staff() || (roleIs('siswa') && resource.data.nis == request.auth.token.nis);
+      allow create, update: if staff()
+        && request.resource.data.keys().hasAll(['tanggal','nis','nama','kelas','status','recordedBy'])
+        && request.resource.data.kelas == request.auth.token.kelas
+        && request.resource.data.status in ['H','S','I','A','B'];
+      allow delete: if admin();
+    }
+    match /activityLog/{logId} {
+      allow read: if admin();
+      allow create: if staff();
+      allow update, delete: if false;
+    }
+    match /meta/{metaId} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
