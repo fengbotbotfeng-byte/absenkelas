@@ -1,0 +1,7 @@
+{
+  "name": "absenmurid-firebase-migration",
+  "private": true,
+  "type": "module",
+  "scripts": { "provision": "node scripts/provision-users.mjs" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}

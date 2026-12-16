@@ -1,0 +1,4 @@
+node_modules/
+service-account.json
+generated-credentials.csv
+.env
