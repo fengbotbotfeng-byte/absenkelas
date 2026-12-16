@@ -1,4 +1,5 @@
 
+
 name: Import ABSENMURID ZIP
 
 on:
@@ -11,12 +12,11 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract ABSENMURID ZIP
+      - name: Extract complete project
         run: |
           ZIP="ABSENMURID-FIREBASE-AUTH-MIGRATION.zip"
 
@@ -28,39 +28,45 @@ jobs:
           mkdir -p /tmp/absenmurid
           unzip -q "$ZIP" -d /tmp/absenmurid
 
-          PROJECT="/tmp/absenmurid/absenmurid"
+          ROOT="/tmp/absenmurid"
 
-          if [ ! -f "$PROJECT/index.html" ] || \
-             [ ! -f "$PROJECT/app.js" ] || \
-             [ ! -f "$PROJECT/firebase.js" ] || \
-             [ ! -f "$PROJECT/styles.css" ]; then
-            echo "Struktur aplikasi tidak lengkap!"
+          if [ ! -f "$ROOT/absenmurid/index.html" ] || \
+             [ ! -f "$ROOT/scripts/provision-users.mjs" ] || \
+             [ ! -f "$ROOT/package.json" ] || \
+             [ ! -f "$ROOT/firestore.rules" ]; then
+            echo "Struktur ZIP tidak lengkap!"
             exit 1
           fi
 
-          # Bersihkan file lama, pertahankan GitHub Actions
+          # Bersihkan project lama, pertahankan workflow
           find . -mindepth 1 -maxdepth 1 \
             ! -name '.git' \
             ! -name '.github' \
             -exec rm -rf {} +
 
-          # Pasang file website di root repository
-          cp -a "$PROJECT"/. .
+          # Pasang website ke root agar Vercel bisa membacanya
+          cp -a "$ROOT/absenmurid/." .
 
-          # Simpan Firestore Rules
-          cp /tmp/absenmurid/firestore.rules ./firestore.rules
+          # Pasang komponen migrasi
+          cp -a "$ROOT/scripts" ./scripts
+          cp "$ROOT/package.json" ./package.json
+          cp "$ROOT/firestore.rules" ./firestore.rules
+          cp "$ROOT/.gitignore" ./.gitignore
+          cp "$ROOT/README-MIGRASI-FIREBASE.txt" .
+          cp "$ROOT/README-PENTING.txt" .
+
+          # Jangan masukkan data akun ke GitHub
+          rm -f accounts.json generated-credentials.csv service-account.json
 
           # Hapus ZIP setelah diproses
-          echo "ABSENMURID berhasil diekstrak."
+          rm -f "$ZIP"
 
       - name: Commit project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add -A
-
           if ! git diff --cached --quiet; then
-            git commit -m "Import ABSENMURID Firebase project [skip ci]"
+            git commit -m "Import complete ABSENMURID project [skip ci]"
             git push
           fi
