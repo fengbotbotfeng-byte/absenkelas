@@ -1,0 +1,66 @@
+
+name: Import ABSENMURID ZIP
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ABSENMURID ZIP
+        run: |
+          ZIP="ABSENMURID-FIREBASE-AUTH-MIGRATION.zip"
+
+          if [ ! -f "$ZIP" ]; then
+            echo "ZIP belum diupload."
+            exit 0
+          fi
+
+          mkdir -p /tmp/absenmurid
+          unzip -q "$ZIP" -d /tmp/absenmurid
+
+          PROJECT="/tmp/absenmurid/absenmurid"
+
+          if [ ! -f "$PROJECT/index.html" ] || \
+             [ ! -f "$PROJECT/app.js" ] || \
+             [ ! -f "$PROJECT/firebase.js" ] || \
+             [ ! -f "$PROJECT/styles.css" ]; then
+            echo "Struktur aplikasi tidak lengkap!"
+            exit 1
+          fi
+
+          # Bersihkan file lama, pertahankan GitHub Actions
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            -exec rm -rf {} +
+
+          # Pasang file website di root repository
+          cp -a "$PROJECT"/. .
+
+          # Simpan Firestore Rules
+          cp /tmp/absenmurid/firestore.rules ./firestore.rules
+
+          # Hapus ZIP setelah diproses
+          echo "ABSENMURID berhasil diekstrak."
+
+      - name: Commit project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Import ABSENMURID Firebase project [skip ci]"
+            git push
+          fi
