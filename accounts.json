@@ -1,0 +1,240 @@
+[
+  {
+    "username": "admin",
+    "role": "admin",
+    "name": "Administrator Kelas",
+    "kelas": "XI-D",
+    "nip": "-"
+  },
+  {
+    "username": "guru",
+    "role": "guru",
+    "name": "Fahri Laode, S.Pd",
+    "kelas": "XI-D",
+    "nip": "19850101"
+  },
+  {
+    "username": "siswa01",
+    "role": "siswa",
+    "name": "Fauzi Syahputra Mamonto",
+    "kelas": "XI-D",
+    "nis": "2024001"
+  },
+  {
+    "username": "siswa02",
+    "role": "siswa",
+    "name": "Givri Hutti",
+    "kelas": "XI-D",
+    "nis": "2024002"
+  },
+  {
+    "username": "siswa03",
+    "role": "siswa",
+    "name": "Safira Febianti Bawone",
+    "kelas": "XI-D",
+    "nis": "2024003"
+  },
+  {
+    "username": "siswa04",
+    "role": "siswa",
+    "name": "Moh Septiawan Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024004"
+  },
+  {
+    "username": "siswa05",
+    "role": "siswa",
+    "name": "Nahda Naira Asnawi",
+    "kelas": "XI-D",
+    "nis": "2024005"
+  },
+  {
+    "username": "siswa06",
+    "role": "siswa",
+    "name": "Wahyu Abjul",
+    "kelas": "XI-D",
+    "nis": "2024006"
+  },
+  {
+    "username": "siswa07",
+    "role": "siswa",
+    "name": "Abbiburahman Putra Mokogow",
+    "kelas": "XI-D",
+    "nis": "2024007"
+  },
+  {
+    "username": "siswa08",
+    "role": "siswa",
+    "name": "Permata Asti Mokoginta",
+    "kelas": "XI-D",
+    "nis": "2024008"
+  },
+  {
+    "username": "siswa09",
+    "role": "siswa",
+    "name": "Munarman Mamonto",
+    "kelas": "XI-D",
+    "nis": "2024009"
+  },
+  {
+    "username": "siswa10",
+    "role": "siswa",
+    "name": "Aliya Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024010"
+  },
+  {
+    "username": "siswa11",
+    "role": "siswa",
+    "name": "Moh Mahfudzi",
+    "kelas": "XI-D",
+    "nis": "2024011"
+  },
+  {
+    "username": "siswa12",
+    "role": "siswa",
+    "name": "Siti Nurfaina Mamonto",
+    "kelas": "XI-D",
+    "nis": "2024012"
+  },
+  {
+    "username": "siswa13",
+    "role": "siswa",
+    "name": "Rafa Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024013"
+  },
+  {
+    "username": "siswa14",
+    "role": "siswa",
+    "name": "Moh Apriansyah Potabuga",
+    "kelas": "XI-D",
+    "nis": "2024014"
+  },
+  {
+    "username": "siswa15",
+    "role": "siswa",
+    "name": "Meysila Woy",
+    "kelas": "XI-D",
+    "nis": "2024015"
+  },
+  {
+    "username": "siswa16",
+    "role": "siswa",
+    "name": "Fitral Pinontoa",
+    "kelas": "XI-D",
+    "nis": "2024016"
+  },
+  {
+    "username": "siswa17",
+    "role": "siswa",
+    "name": "Nurul Naz'la Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024017"
+  },
+  {
+    "username": "siswa18",
+    "role": "siswa",
+    "name": "Prawira Ramadhana Saputra",
+    "kelas": "XI-D",
+    "nis": "2024018"
+  },
+  {
+    "username": "siswa19",
+    "role": "siswa",
+    "name": "Putri Kalsa Damanik",
+    "kelas": "XI-D",
+    "nis": "2024019"
+  },
+  {
+    "username": "siswa20",
+    "role": "siswa",
+    "name": "Aditya Wahyu Marsya",
+    "kelas": "XI-D",
+    "nis": "2024020"
+  },
+  {
+    "username": "siswa21",
+    "role": "siswa",
+    "name": "Moh Rasky Aliansyah R. Mandagi",
+    "kelas": "XI-D",
+    "nis": "2024021"
+  },
+  {
+    "username": "siswa22",
+    "role": "siswa",
+    "name": "Usman Abuhasan",
+    "kelas": "XI-D",
+    "nis": "2024022"
+  },
+  {
+    "username": "siswa23",
+    "role": "siswa",
+    "name": "Salsabila Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024023"
+  },
+  {
+    "username": "siswa24",
+    "role": "siswa",
+    "name": "Ragil Datuela",
+    "kelas": "XI-D",
+    "nis": "2024024"
+  },
+  {
+    "username": "siswa25",
+    "role": "siswa",
+    "name": "Syafira Imanda Mokodompit",
+    "kelas": "XI-D",
+    "nis": "2024025"
+  },
+  {
+    "username": "siswa26",
+    "role": "siswa",
+    "name": "Fadlan Paputungan",
+    "kelas": "XI-D",
+    "nis": "2024026"
+  },
+  {
+    "username": "siswa27",
+    "role": "siswa",
+    "name": "Nurfadila Gobel",
+    "kelas": "XI-D",
+    "nis": "2024027"
+  },
+  {
+    "username": "siswa28",
+    "role": "siswa",
+    "name": "Pitriyanti Zamandulak",
+    "kelas": "XI-D",
+    "nis": "2024028"
+  },
+  {
+    "username": "siswa29",
+    "role": "siswa",
+    "name": "Fadyl Pesik",
+    "kelas": "XI-D",
+    "nis": "2024029"
+  },
+  {
+    "username": "siswa30",
+    "role": "siswa",
+    "name": "Siti Nurfalah Mamonto",
+    "kelas": "XI-D",
+    "nis": "2024030"
+  },
+  {
+    "username": "siswa31",
+    "role": "siswa",
+    "name": "Safa Marwa Dilapanga",
+    "kelas": "XI-D",
+    "nis": "2024031"
+  },
+  {
+    "username": "siswa32",
+    "role": "siswa",
+    "name": "Nabila Ladua",
+    "kelas": "XI-D",
+    "nis": "2024032"
+  }
+]
